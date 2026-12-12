@@ -11,6 +11,8 @@ const ANCHORS: Record<string, string> = {
 };
 const anchorText = (a: string) => ANCHORS[a] ?? cap(a);
 
+const unit = (n: number[], u: string) => `${n.join(', ')} ${u}${n.length === 1 && n[0] === 1 ? '' : 's'}`;
+
 function describe(r: Rule) {
   const { days = [], months = [], every, from, until } = r.schedule;
   const a = anchorText(r.anchor);
@@ -18,9 +20,9 @@ function describe(r: Rule) {
   if (days.includes(0)) parts.push(`On ${a}`);
   const before = days.filter((d) => d < 0).map((d) => -d);
   const after = days.filter((d) => d > 0);
-  if (before.length) parts.push(`${before.join(', ')} days before ${a}`);
-  if (after.length) parts.push(`${after.join(', ')} days after ${a}`);
-  if (months.length) parts.push(`${months.join(', ')} months after ${a}`);
+  if (before.length) parts.push(`${unit(before, 'day')} before ${a}`);
+  if (after.length) parts.push(`${unit(after, 'day')} after ${a}`);
+  if (months.length) parts.push(`${unit(months, 'month')} after ${a}`);
   if (every) parts.push(`then every ${every} days${from ? ` from day ${from}` : ''}${until ? ` until ${anchorText(until)}` : ''}`);
   return parts.join(', ') || 'No schedule';
 }

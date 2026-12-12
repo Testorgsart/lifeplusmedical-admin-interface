@@ -6,10 +6,10 @@
 
 ## Screens
 
-### 1. Users (`admin.users`): build first, safe to start
+### 1. Users (`admin:users`): build first, safe to start
 List: name, username, branch (or All), roles, active, last login. Create/edit: name, username, initial password, branch (Udupi / Mangalore / Shimoga / All), roles (multi-select). Actions: deactivate/reactivate, reset password. No self-deactivation.
 
-### 2. Roles (`admin.users`): safe to start
+### 2. Roles (`admin:users`): safe to start
 List of roles with user counts. Edit: name + permission checkboxes **grouped by interface** (from `GET /api/admin/permissions`), each with its plain-English description from `docs/rbac.md`. Shows "This role can open: Operations, Enquiry" derived from the ticks.
 
 ### 3. Data browser (`admin.data`)
@@ -39,6 +39,14 @@ Final metric list: POC input by 5 Dec.
 ## API calls (planned)
 `/api/admin/users…`, `/api/admin/roles…`, `/api/admin/permissions`, `/api/admin/message-templates`, `/api/admin/reminder-rules`, `/api/admin/audit-log`, `/api/admin/export/:entity.xlsx`, `/api/dashboard/*` (aggregates), plus the module list endpoints for the data browser. See backend `PLAN.md`.
 
+## API needs
+- Permission descriptions: `GET /api/admin/permissions` returns only the keys, so the Roles screen shows `Leads - read` style labels, not the plain-English sentences from `docs/rbac.md`.
+- Users list has no `last login` field and no paging or search (plan asks for last login).
+- Audit log: no list of distinct actions or entities, so the action dropdown is hard-coded and the record type is free text; no date-range filter.
+- Message templates: no list of variables from the API (the 10 variables are hard-coded in `src/pages/Templates.tsx`) and no live preview data.
+- Reading the roles list needs `admin:roles`, so the role picker on Users is empty for someone holding only `admin:users`.
+- Plan screens 4-6 (templates, rules, audit) are gated by `admin:templates`, `admin:reminder_rules`, `admin:audit` in the code (the draft plan said `admin.data`); Roles is gated by `admin:roles`.
+
 ## Business input needed (from POC, by 5 Dec)
 - Q3: roles and who gets what
 - Dashboard metrics that matter most
@@ -47,12 +55,13 @@ Final metric list: POC input by 5 Dec.
 ## Status
 - [x] Skeleton: login, layout, typed API client, access check
 - [x] Draft plan
-- [ ] Users + roles (backend step 2)
+- [x] Users + roles (backend step 2)
 - [ ] Data browser + export
-- [ ] Templates, rules, audit log
+- [x] Templates, rules, audit log
 - [ ] Dashboard
 
 ## Changelog
 | Date | Change | By |
 |---|---|---|
 | 28 Nov 2026 | Repo created with skeleton and draft plan | Sarthak + Claude Code |
+| 12 Dec 2026 | Built Users, Roles, WhatsApp templates, Reminder rules, Audit log screens and Home cards; nav shows only what the user may open. Tested at 375 px against the seeded backend | Claude Code |

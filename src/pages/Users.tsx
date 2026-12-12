@@ -142,7 +142,7 @@ export function Users() {
       <Err>{error}</Err>
       {users.map((u) => (
         <div key={u.id} className={`${card} flex flex-wrap items-center gap-x-4 gap-y-2`}>
-          <div className="min-w-0 flex-1">
+          <div className="min-w-0 basis-full sm:flex-1 sm:basis-0">
             <p className="font-medium">{u.name} <span className="font-normal text-slate-500">({u.username})</span></p>
             <p className="text-sm text-slate-600">{u.branch ? cap(u.branch) : 'All branches'} · {u.roles.map((r) => r.name).join(', ') || 'No roles'}</p>
           </div>
