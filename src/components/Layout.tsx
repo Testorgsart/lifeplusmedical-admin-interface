@@ -8,8 +8,8 @@ export function Layout() {
     <div className="min-h-dvh bg-slate-50 text-slate-900">
       <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b bg-white px-4 py-3">
         <span className="font-semibold">Life Plus · {APP_TITLE}</span>
-        <nav className="flex gap-3 text-sm">
-          {NAV.map((n) => (
+        <nav className="flex flex-wrap gap-x-3 gap-y-1 text-sm">
+          {NAV.filter((n) => !n.perm || user?.permissions.includes(n.perm)).map((n) => (
             <NavLink key={n.to} to={n.to} end className={({ isActive }) => (isActive ? 'font-medium text-blue-700' : 'text-slate-600')}>
               {n.label}
             </NavLink>
